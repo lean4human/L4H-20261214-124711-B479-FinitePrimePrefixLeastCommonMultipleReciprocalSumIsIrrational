@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "13d56a8cbfc5656c1f1041e9ea1ad98e57ac401283870ad79d9a4f05eee5c50f",
-      "source": {
-        "revision": "076d8be2605d4184930e94d4ad290696c954a772",
-        "path": "README.md",
-        "sha256": "bba253d2ed020b3626b3974bc245070c4883d5caddff855b19ec0b21ce5038ac",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "The Fibonacci Quarterly, vol. 12, no. 4, p. 335, conjecture after the New Year greeting. The last sentence of the prime-sequence paragraph on p. 106 of the 1988 restatement gives the finite set size condition.",
-        "prior_credit": "Paul Erdős posed the conjecture in his letter dated January 1, 1973, published in 1974, and restated it in 1988. The checked references give related results for distinct denominators and for infinite prime sets."
-      },
       "reading": {
         "en": {
           "statement": "For every finite set $P$ of primes with $|P|\\ge 2$, let $a_1<a_2<\\cdots$ enumerate all positive integers whose prime divisors belong to $P$. For each $n\\ge 1$, set $L_n=\\operatorname{lcm}(a_1,\\ldots,a_n)$.\n\nThe real series\n$$\\sum_{n=1}^{\\infty}\\frac{1}{L_n}$$\nis irrational. The sum includes one term for each index $n$, even when several indices give the same denominator.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 269 题（有限素数集下前缀最小公倍数倒数和的无理性）",
           "value": "该命题固定有限素数集、严格递增枚举和各分母的计项方式。证明覆盖所有符合条件的素数集，否证则给出一个级数和为有理数的合规素数集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除空集、单素数集、含非素数的集合及无限集合。枚举含 1 且排除 0，前缀从 {1} 开始。分母相等的项各自计入，固定上游额外空前缀项等于 1。",
+        "correspondence": {
+          "conclusion": "每个合规 P 的实数级数 Σₙ₌₁^∞ 1/Lₙ 无理。否定给出一个合规 P 及其有理级数和。",
+          "correspondence": "Finset ℕ 和两个前件刻画 P。Nat.nth 从零编号，range (n+1) 对应正文编号 n+1。tsum 对每个索引计项，Irrational 对其收敛实数和断言无理性。",
+          "definitions": "a₁<a₂<⋯ 是所有素因子均属于 P 的正整数的严格递增枚举，a₁=1。Lₙ 是正整数 a₁ 到 aₙ 的最小公倍数。",
+          "hypotheses": "P 是有限集，所有元素都是素数，且至少有两个互异元素。枚举条件逐一检查候选正整数的每个素因子。",
+          "reviewer": "site-review-pDkCCOqvUlprsWYYjMujGheq0b6giYYN8bYUHIKV7UY",
+          "scope": "冻结目标覆盖 Erdős 第 269 题的有限素数集及未去重主问。去重结果、无限素数集结果和全称有理性变体各有独立范围。",
+          "source_statement": "核读 1974 年第 335 页问候语后的未加撇号猜想和 1988 年第 106 页素数序列段的末句。对每个至少含两个素数的有限集，正文从首个非空前缀起逐项求 LCM 倒数和，猜想其为无理数。"
+        },
+        "dependencies": "目标文件仅导入 Mathlib，直接用到有限集、自然数素性与整除、Nat.nth、Finset.range、Finset.lcm、实数除法、tsum 和 Irrational。固定的 Formal Conjectures 文件用于对照，目标文件自身不导入它。",
+        "domains": "P 为自然数的有限集合且元素均为素数。a 与 LCM 值为正自然数，索引在 Lean 中从 0 起，在题面从 1 起。倒数、和及无理性判断均在实数中。",
+        "evidence": {
+          "audit_sha256": "7463e073552bf1d2af9b8586e4caf794e0771bab2d4bb682c752e2b165394a8c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3467a258aea949285c1580e02d2addc390f3ccb7f3dd06ad3dcdd74360a94d15"
+        },
+        "nonvacuity": "P={2,3} 满足前件。合规 P 中任取 p，p 的全部非负整数幂都在枚举内。由 Lₙ≥aₙ 和 Σₙ1/aₙ=∏ₚ∈ᴾ(1−1/p)⁻¹，所求正项级数收敛。",
+        "preparer": "site-publication-076d8be2605d4184930e94d4ad290696c954a772",
+        "reviewer": "site-review-pDkCCOqvUlprsWYYjMujGheq0b6giYYN8bYUHIKV7UY",
+        "source_sha256": "bba253d2ed020b3626b3974bc245070c4883d5caddff855b19ec0b21ce5038ac",
+        "target_digest": "13d56a8cbfc5656c1f1041e9ea1ad98e57ac401283870ad79d9a4f05eee5c50f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "The Fibonacci Quarterly, vol. 12, no. 4, p. 335, conjecture after the New Year greeting. The last sentence of the prime-sequence paragraph on p. 106 of the 1988 restatement gives the finite set size condition.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture in his letter dated January 1, 1973, published in 1974, and restated it in 1988. The checked references give related results for distinct denominators and for infinite prime sets.",
+        "revision": "076d8be2605d4184930e94d4ad290696c954a772",
+        "sha256": "bba253d2ed020b3626b3974bc245070c4883d5caddff855b19ec0b21ce5038ac"
+      },
+      "state": "ready",
+      "target_digest": "13d56a8cbfc5656c1f1041e9ea1ad98e57ac401283870ad79d9a4f05eee5c50f"
     }
   }
 }

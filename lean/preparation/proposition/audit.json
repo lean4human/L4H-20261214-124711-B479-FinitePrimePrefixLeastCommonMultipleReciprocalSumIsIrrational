@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "恰有两个素数的集合属于论域。空集和单素数集不满足基数前件，无限集合不属于 Finset。",
+      "clause": "finite-prime-set",
+      "conclusion": "对每个通过两项前件的 P，目标断言由该 P 定义的级数和是无理实数。",
+      "definitions": "Finset ℕ 的元素互异，P.card 数不同元素，Nat.Prime 判定的是自然数素性。",
+      "dependencies": "有限集、基数及素性来自 Mathlib。固定的 Formal Conjectures 无理性声明采用相同外层假设。",
+      "hypotheses": "集合每个元素都须为素数，并且基数至少二。前件同时排除含非素数的集合、空集和单元素集。",
+      "nonvacuity": "取 P={2,3} 即可满足两项前件。所有 2 的非负整数幂均在枚举中，保证枚举无穷。",
+      "quantifiers": "外层 ∀ 逐一覆盖所有自然数有限集 P，两个蕴含前件将结论限制在每一个合规素数集。",
+      "scope_and_credit": "Erdős 在 1974 年信件中给定有限的素数列表，1988 年第 106 页明确说明素数个数有限且大于一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 P={2,3} 时 1、2、3、4、6、8 均入列。0 被正性排除，5 因含 5 这个素因子被排除。",
+      "clause": "positive-increasing-enumeration",
+      "conclusion": "由该谓词确定唯一递增序列，级数的每个分母用这条序列的初段构造。",
+      "definitions": "Nat.nth 的下标从零起，按自然数顺序取满足正性及素因子条件的元素，故对应正文从一开始的递增编号。",
+      "dependencies": "依赖 Mathlib 的 Nat.nth、Nat.Prime 和自然数整除。固定上游 HasPrimeFactorsIn 使用相同谓词。",
+      "hypotheses": "0<n 把 Lean 自然数论域限制为正整数。素因子条件允许 P 中的某些素数指数为零。",
+      "nonvacuity": "P 至少含一个素数 p，互异的 p 的非负整数幂都通过谓词，故每个枚举下标都有对应元素。",
+      "quantifiers": "对固定 P 枚举所有符合谓词的自然数 n。对每个 p，只有同时满足素性和整除 n 时才要求 p∈P。",
+      "scope_and_credit": "1974 年信件和 1988 年重述均按大小列出由给定素数组成的整数。固定 Formal Conjectures 声明给出同一谓词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正性排除 0。首个非空前缀 {1} 与上游额外空前缀的 LCM 都等于 1，各对应单独的下标位置。",
+      "clause": "enumeration-includes-one",
+      "conclusion": "正文 L₁ 取单项前缀的最小公倍数，因此 L₁=1，级数的首项是实数 1。",
+      "definitions": "数字 1 为正整数，素因子条件对它自动成立。它是最小的正整数，对应 Lean 下标零和正文下标一。",
+      "dependencies": "依赖 Mathlib 的自然数素性、整除、递增枚举和 LCM。上游 HasPrimeFactorsIn 的说明也明确包含 1。",
+      "hypotheses": "含 1 是枚举定义的推论，与 P 的具体元素无关。全称猜想仍要求 P 至少包含两个素数。",
+      "nonvacuity": "对合规例 P={2,3}，正文首项为 1，下一项由前缀 1、2 得到 1/2。",
+      "quantifiers": "谓词考察每个自然数候选项和它的每个素因子。候选项为 1 时不存在满足素性和整除前件的 p。",
+      "scope_and_credit": "包含 1 具体化了原文的正整数枚举约定。当前双语稿明确记录该约定，提出者仍为 Paul Erdős。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时前缀仅含 a(0)=1。P={2,3} 时正文的第 4、5 个前缀都给出 12。",
+      "clause": "nonempty-prefix-lcm",
+      "conclusion": "每个索引产生一个正的 LCM，任何相邻前缀产生相同 LCM 时，两个外层索引仍各有一个倒数。",
+      "definitions": "Finset.lcm 将索引映射到枚举 a 后求自然数最小公倍数。所得正整数就是正文编号 n+1 的 L。",
+      "dependencies": "Mathlib 的 Finset.range 和 Finset.lcm 按索引构造 LCM。上游 partialLcm 用 range n，导致零下标的空前缀项。",
+      "hypotheses": "枚举 a 的各值均为正，range (n+1) 至少含 0，故每个分母来自非空正整数前缀。",
+      "nonvacuity": "P={2,3} 时正文前六个 LCM 为 1、2、6、12、12、24，直接显示前缀增长与分母重复两种情形。",
+      "quantifiers": "Lean 的 n 从零起逐一遍历自然数。range (n+1) 取从 0 到 n 的索引，对应正文的前 n+1 项。",
+      "scope_and_credit": "1974 年第 335 页定义 A_k 为首 k 个枚举值的 LCM。1988 年第 106 页采用同一非空前缀定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "P={2,3} 时两个 1/12 都计入。固定上游空前缀多出 1，收敛和相差有理数 1，两者的无理性等价。",
+      "clause": "irrationality-and-multiplicity",
+      "conclusion": "每个合规 P 的逐项实数和应为无理数。给出一个合规 P 和一个等于该和的有理数即可否证全称猜想。",
+      "definitions": "prefixLcm 的自然数值转为实数后作除法。Irrational 断言实数和不等于任何有理数的实数嵌入。",
+      "dependencies": "使用 Mathlib 的实数强制转换、除法、tsum 和 Irrational。收敛来自素因数唯一分解与有限几何乘积。",
+      "hypotheses": "合规 P 有限。因 L_n≥a_n≥1，逐项有 0<1/L_n≤1/a_n，而后者的和是有限个几何级数因子的乘积，故原级数收敛。",
+      "nonvacuity": "P={2,3} 时首项为 1，全部项为正，且和至多为几何乘积 (1−1/2)⁻¹(1−1/3)⁻¹=3，确实定义有限的实数和。",
+      "quantifiers": "tsum 遍历每个自然数索引。外层全称的否定存在一个满足两项前件的有限素数集，其级数和等于某个有理数。",
+      "scope_and_credit": "Erdős 的未加撇号级数是本题范围。原信去重结果和 1988 年无限素数集结果分别覆盖不同的求和规则或论域。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3467a258aea949285c1580e02d2addc390f3ccb7f3dd06ad3dcdd74360a94d15",
+  "repository": "lean4human/L4H-20261214-124711-B479-FinitePrimePrefixLeastCommonMultipleReciprocalSumIsIrrational",
+  "reviewer_operation": "site-review-pDkCCOqvUlprsWYYjMujGheq0b6giYYN8bYUHIKV7UY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Erdős 署于 1973 年 1 月 1 日的信在 1974 年第 335 页以未加撇号级数提出猜想，明定 A_k 为前 k 项的最小公倍数，并将只计互异分母的结果另写为带撇号级数。1988 年第 106 页重述相同逐项级数，末句明确素数个数有限且大于一的情形仍是猜想。Bloom 的第 269 题索引连接两处史料与同一主问。当前冻结稿的中英题名、题面、假设及来源说明与同版管理回读一致。冻结 Lean 源码逐条刻画上述范围，排除零、包含一、从非空前缀开始并按索引保留重复分母。固定上游多加的空前缀只使收敛和加一。任何合规反例都直接否定全称断言。已保存引文给出的去重及无限素数集结果都没有提供完整主问的解答。",
+  "source_digest": "bba253d2ed020b3626b3974bc245070c4883d5caddff855b19ec0b21ce5038ac",
+  "target_id": "proposition"
+}
